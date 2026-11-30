@@ -49,9 +49,11 @@ public:
     {
         boss_drakkisathAI_50_59_B(Creature* creature) : BossAI(creature, DATA_GENERAL_DRAKKISATH) {}
 
-        void JustEngagedWith(Unit* /*who*/) override
+        // By leewheel 2026-12-01 上游把 BossAI::_JustEngagedWith() 改为 _JustEngagedWith(Unit* who)，
+        //   这里同步透传参数（who 本身仍不使用）。
+        void JustEngagedWith(Unit* who) override
         {
-            _JustEngagedWith();
+            _JustEngagedWith(who);
             events.ScheduleEvent(EVENT_FLAMESTRIKE, 6s);
             events.ScheduleEvent(EVENT_CLEAVE, 8s);
             events.ScheduleEvent(EVENT_CONFLAGRATION, 15s);
